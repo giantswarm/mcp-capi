@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/giantswarm/mcp-toolkit/brand"
+	brandmcpgo "github.com/giantswarm/mcp-toolkit/brand/mcpgo"
 	"github.com/mark3labs/mcp-go/mcp"
 )
 
@@ -24,7 +24,7 @@ func TestInitializeDeclaresClusterAPIIcon(t *testing.T) {
 		t.Fatalf("unmarshal initialize response: %v", err)
 	}
 
-	want := []mcp.Icon{brand.Icon(clusterAPILogo)}
+	want := []mcp.Icon{brandmcpgo.Icon(clusterAPILogo)}
 	if got := resp.Result.ServerInfo.Icons; !reflect.DeepEqual(got, want) {
 		t.Fatalf("serverInfo.icons = %+v, want %+v", got, want)
 	}

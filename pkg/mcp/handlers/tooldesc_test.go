@@ -4,8 +4,11 @@ import (
 	"testing"
 
 	"github.com/giantswarm/mcp-toolkit/tooldesc"
+
+	tooldescmcpgo "github.com/giantswarm/mcp-toolkit/tooldesc/mcpgo"
 	"github.com/giantswarm/mcp-toolkit/tooldesc/tooldesctest"
 	"github.com/mark3labs/mcp-go/server"
+	"github.com/stretchr/testify/require"
 
 	"github.com/giantswarm/mcp-capi/pkg/capi"
 )
@@ -36,12 +39,14 @@ func newToolServer(t *testing.T) *server.MCPServer {
 // TestToolDescriptions holds every description to the budget: a summary line
 // muster's discovery shows whole, short descriptions and parameter texts.
 func TestToolDescriptions(t *testing.T) {
-	if err := tooldesc.CheckServer(newToolServer(t), tooldesc.DefaultBudget); err != nil {
+	if err := tooldescmcpgo.CheckServer(newToolServer(t), tooldesc.DefaultBudget); err != nil {
 		t.Fatal(err)
 	}
 }
 
 // TestToolsDocIsCurrent keeps docs/tools.md equal to the registered tools.
 func TestToolsDocIsCurrent(t *testing.T) {
-	tooldesctest.AssertServerDoc(t, newToolServer(t), toolsDocHeader, "../../../docs/tools.md")
+	page, err := tooldescmcpgo.RenderServerDoc(newToolServer(t), toolsDocHeader)
+	require.NoError(t, err)
+	tooldesctest.AssertDocFile(t, "../../../docs/tools.md", page)
 }
