@@ -6,12 +6,12 @@ require (
 	github.com/giantswarm/go-selfupdate v1.7.7
 	github.com/giantswarm/k8senv v0.3.0
 	github.com/giantswarm/mcp-oauth v1.33.0
-	github.com/giantswarm/mcp-toolkit v0.18.0
+	github.com/giantswarm/mcp-toolkit v0.21.0
 	github.com/giantswarm/selfupdate-cosign v0.3.30
 	github.com/go-logr/logr v1.4.4
 	github.com/google/go-cmp v0.7.0
 	github.com/google/uuid v1.6.0
-	github.com/mark3labs/mcp-go v1.7.1-0.20261203111255-655425f9a438
+	github.com/mark3labs/mcp-go v1.8.0
 	github.com/spf13/cobra v1.10.2
 	github.com/stretchr/testify v1.12.1
 	golang.org/x/net v0.65.0
