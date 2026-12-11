@@ -181,4 +181,4 @@ replace go.opentelemetry.io/otel/sdk => go.opentelemetry.io/otel/sdk v1.48.0
 
 replace golang.org/x/crypto => golang.org/x/crypto v0.60.0
 
-replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.1.16
+replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.1.17
