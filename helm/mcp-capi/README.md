@@ -9,7 +9,7 @@ A Helm chart for mcp-capi - Model Context Protocol server for Cluster API
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Giant Swarm | <team-bumblebee@giantswarm.io> |  |
 
