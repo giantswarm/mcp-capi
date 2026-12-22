@@ -16,10 +16,10 @@ import (
 type Normalizer func(string) string
 
 const (
-	// dirPermissions is the permission mode for directories (rwxr-xr-x).
-	dirPermissions = 0o755
-	// filePermissions is the permission mode for golden files (rw-r--r--).
-	filePermissions = 0o644
+	// dirPermissions is the permission mode for directories (rwxr-x---).
+	dirPermissions = 0o750
+	// filePermissions is the permission mode for golden files (rw-------).
+	filePermissions = 0o600
 )
 
 // compareWithGolden compares the given text with the content of a golden file.
