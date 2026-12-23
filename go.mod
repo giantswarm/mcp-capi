@@ -6,7 +6,7 @@ require (
 	github.com/giantswarm/go-selfupdate v1.7.7
 	github.com/giantswarm/k8senv v0.3.0
 	github.com/giantswarm/mcp-oauth v1.44.0
-	github.com/giantswarm/mcp-toolkit v0.21.0
+	github.com/giantswarm/mcp-toolkit v0.28.1
 	github.com/giantswarm/selfupdate-cosign v0.3.31
 	github.com/go-logr/logr v1.4.4
 	github.com/google/go-cmp v0.7.0
@@ -180,4 +180,4 @@ replace go.opentelemetry.io/otel/sdk => go.opentelemetry.io/otel/sdk v1.48.0
 
 replace golang.org/x/crypto => golang.org/x/crypto v0.61.0
 
-replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.2.0
+replace github.com/yuin/goldmark/v2 => github.com/yuin/goldmark/v2 v2.2.1
