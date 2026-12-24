@@ -12,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/giantswarm/mcp-toolkit/httpx"
 	mcpserver "github.com/mark3labs/mcp-go/server"
 
 	"github.com/giantswarm/mcp-capi/pkg/oauth"
@@ -55,11 +56,12 @@ func RunStdioServer(mcpSrv *mcpserver.MCPServer, stdin io.Reader, stdout io.Writ
 // RunSSEServer runs the server with SSE transport. When oauthSrv is non-nil
 // the SSE and message endpoints require a valid bearer and the OAuth 2.1
 // endpoints are served next to them.
-func RunSSEServer(mcpSrv *mcpserver.MCPServer, addr, sseEndpoint, messageEndpoint string, ctx context.Context, oauthSrv *oauth.Server) error {
+func RunSSEServer(mcpSrv *mcpserver.MCPServer, addr, sseEndpoint, messageEndpoint string, ctx context.Context, oauthSrv *oauth.Server, origins httpx.OriginPolicy) error {
 	// Create SSE server with custom endpoints
 	sseOpts := []mcpserver.SSEOption{
 		mcpserver.WithSSEEndpoint(sseEndpoint),
 		mcpserver.WithMessageEndpoint(messageEndpoint),
+		mcpserver.WithSSEAllowedHosts(origins.AllowedHosts...),
 	}
 	if oauthSrv != nil {
 		sseOpts = append(sseOpts, mcpserver.WithSSEContextFunc(oauth.HTTPContextFunc))
@@ -70,28 +72,31 @@ func RunSSEServer(mcpSrv *mcpserver.MCPServer, addr, sseEndpoint, messageEndpoin
 	fmt.Fprintf(os.Stderr, "  SSE endpoint: %s\n", sseEndpoint)
 	fmt.Fprintf(os.Stderr, "  Message endpoint: %s\n", messageEndpoint)
 
-	if oauthSrv != nil {
-		mux := http.NewServeMux()
-		oauthSrv.RegisterRoutes(mux, sseEndpoint)
-		mux.Handle(sseEndpoint, oauthSrv.Protect(sseServer.SSEHandler()))
-		mux.Handle(messageEndpoint, oauthSrv.Protect(sseServer.MessageHandler()))
-		fmt.Fprintln(os.Stderr, "  OAuth 2.1 endpoints: /oauth/*")
-		return serveWithShutdown(ctx, addr, mux, "SSE")
-	}
-
 	mux := http.NewServeMux()
-	mux.Handle(sseEndpoint, sseServer.SSEHandler())
-	mux.Handle(messageEndpoint, sseServer.MessageHandler())
+	sseHandler, messageHandler := sseServer.SSEHandler(), sseServer.MessageHandler()
+	if oauthSrv != nil {
+		oauthSrv.RegisterRoutes(mux, sseEndpoint)
+		sseHandler, messageHandler = oauthSrv.Protect(sseHandler), oauthSrv.Protect(messageHandler)
+		fmt.Fprintln(os.Stderr, "  OAuth 2.1 endpoints: /oauth/*")
+	}
+	for path, handler := range map[string]http.Handler{sseEndpoint: sseHandler, messageEndpoint: messageHandler} {
+		protected, err := httpx.ProtectOriginWith(handler, origins)
+		if err != nil {
+			return fmt.Errorf("MCP origin policy: %w", err)
+		}
+		mux.Handle(path, protected)
+	}
 	return serveWithShutdown(ctx, addr, mux, "SSE")
 }
 
 // RunStreamableHTTPServer runs the server with Streamable HTTP transport.
 // When oauthSrv is non-nil the MCP endpoint requires a valid bearer and the
 // OAuth 2.1 endpoints are served next to it.
-func RunStreamableHTTPServer(mcpSrv *mcpserver.MCPServer, addr, endpoint string, ctx context.Context, oauthSrv *oauth.Server) error {
+func RunStreamableHTTPServer(mcpSrv *mcpserver.MCPServer, addr, endpoint string, ctx context.Context, oauthSrv *oauth.Server, origins httpx.OriginPolicy) error {
 	// Create Streamable HTTP server with custom endpoint
 	httpOpts := []mcpserver.StreamableHTTPOption{
 		mcpserver.WithEndpointPath(endpoint),
+		mcpserver.WithAllowedHosts(origins.AllowedHosts...),
 	}
 	if oauthSrv != nil {
 		httpOpts = append(httpOpts, mcpserver.WithHTTPContextFunc(oauth.HTTPContextFunc))
@@ -101,16 +106,18 @@ func RunStreamableHTTPServer(mcpSrv *mcpserver.MCPServer, addr, endpoint string,
 	fmt.Fprintf(os.Stderr, "Streamable HTTP server starting on %s\n", addr)
 	fmt.Fprintf(os.Stderr, "  HTTP endpoint: %s\n", endpoint)
 
-	if oauthSrv != nil {
-		mux := http.NewServeMux()
-		oauthSrv.RegisterRoutes(mux, endpoint)
-		mux.Handle(endpoint, oauthSrv.Protect(httpServer))
-		fmt.Fprintln(os.Stderr, "  OAuth 2.1 endpoints: /oauth/*")
-		return serveWithShutdown(ctx, addr, mux, "HTTP")
-	}
-
 	mux := http.NewServeMux()
-	mux.Handle(endpoint, httpServer)
+	var handler http.Handler = httpServer
+	if oauthSrv != nil {
+		oauthSrv.RegisterRoutes(mux, endpoint)
+		handler = oauthSrv.Protect(handler)
+		fmt.Fprintln(os.Stderr, "  OAuth 2.1 endpoints: /oauth/*")
+	}
+	protected, err := httpx.ProtectOriginWith(handler, origins)
+	if err != nil {
+		return fmt.Errorf("MCP origin policy: %w", err)
+	}
+	mux.Handle(endpoint, protected)
 	return serveWithShutdown(ctx, addr, mux, "HTTP")
 }
 

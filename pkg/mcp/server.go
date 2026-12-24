@@ -182,9 +182,9 @@ func (s *Server) Run() error {
 	case TransportStdio:
 		return RunStdioServer(s.mcpServer, s.options.StdioInput, s.options.StdioOutput)
 	case TransportSSE:
-		return RunSSEServer(s.mcpServer, s.options.HTTPAddr, s.options.SSEEndpoint, s.options.MessageEndpoint, s.ctx, s.oauth)
+		return RunSSEServer(s.mcpServer, s.options.HTTPAddr, s.options.SSEEndpoint, s.options.MessageEndpoint, s.ctx, s.oauth, s.options.Origins)
 	case TransportStreamableHTTP:
-		return RunStreamableHTTPServer(s.mcpServer, s.options.HTTPAddr, s.options.HTTPEndpoint, s.ctx, s.oauth)
+		return RunStreamableHTTPServer(s.mcpServer, s.options.HTTPAddr, s.options.HTTPEndpoint, s.ctx, s.oauth, s.options.Origins)
 	default:
 		return fmt.Errorf("unsupported transport type: %s (supported: stdio, sse, streamable-http)", s.options.Transport)
 	}

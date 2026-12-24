@@ -105,6 +105,17 @@ gitopsGuard: true
 # this on a Giant Swarm management cluster.
 exposeKubeconfig: false
 
+mcp:
+  # -- Host header values the server is reached by (MCP_ALLOWED_HOSTS). Empty:
+  # only a request on a loopback listener has its Host checked. With any
+  # listed, every request's Host must be one of them or a loopback host, the
+  # Service name muster calls included.
+  allowedHosts: []  # @schema item: string
+  # -- Browser origins trusted for cross-origin MCP requests
+  # (MCP_ALLOWED_ORIGINS), each scheme://host[:port]. Empty: a browser request
+  # from another origin is refused.
+  allowedOrigins: []  # @schema item: string
+
 # OAuth 2.1: the server validates bearers against the identity provider and
 # acts as the authenticated person towards the Kubernetes API server.
 oauth:
