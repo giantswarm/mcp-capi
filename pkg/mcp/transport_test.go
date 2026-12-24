@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/giantswarm/mcp-toolkit/httpx"
 	mcpserver "github.com/mark3labs/mcp-go/server"
 )
 
@@ -22,7 +23,9 @@ func TestStreamableHTTPBodyIsBounded(t *testing.T) {
 
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan error, 1)
-	go func() { done <- RunStreamableHTTPServer(mcpserver.NewMCPServer("test", "0"), addr, "/mcp", ctx, nil) }()
+	go func() {
+		done <- RunStreamableHTTPServer(mcpserver.NewMCPServer("test", "0"), addr, "/mcp", ctx, nil, httpx.OriginPolicy{})
+	}()
 	defer func() {
 		cancel()
 		if err := <-done; err != nil {

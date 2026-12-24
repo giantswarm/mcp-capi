@@ -5,6 +5,8 @@ import (
 	"log/slog"
 	"os"
 
+	"github.com/giantswarm/mcp-toolkit/httpx"
+
 	"github.com/giantswarm/mcp-capi/pkg/capi"
 	"github.com/giantswarm/mcp-capi/pkg/oauth"
 )
@@ -82,6 +84,12 @@ type ServerOptions struct {
 	// ReadOnly; without it the tool is not offered and the client refuses
 	// the export.
 	ExposeKubeconfig bool
+
+	// Origins names the Host values a proxy in front of the listener keeps
+	// and the browser origins trusted on the HTTP transports
+	// (httpx.OriginPolicyFromEnv). Empty: same-origin browsers and clients
+	// without browser headers only.
+	Origins httpx.OriginPolicy
 
 	// Logger receives structured logs (default: slog.Default()).
 	Logger *slog.Logger

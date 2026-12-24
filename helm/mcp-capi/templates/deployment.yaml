@@ -97,6 +97,14 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.name
+            {{- with .Values.mcp.allowedHosts }}
+            - name: MCP_ALLOWED_HOSTS
+              value: {{ join "," . | quote }}
+            {{- end }}
+            {{- with .Values.mcp.allowedOrigins }}
+            - name: MCP_ALLOWED_ORIGINS
+              value: {{ join "," . | quote }}
+            {{- end }}
             {{- if $oauth }}
             {{- $baseURL := required "oauth.baseURL (or global.domain) is required when oauth.enabled is true" (include "mcp-capi.oauth.baseURL" .) }}
             - name: MCP_OAUTH_ISSUER

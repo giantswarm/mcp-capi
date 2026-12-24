@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/giantswarm/mcp-toolkit/httpx"
 	"github.com/go-logr/logr"
 	"github.com/spf13/cobra"
 	ctrllog "sigs.k8s.io/controller-runtime/pkg/log"
@@ -277,6 +278,7 @@ func RunServe(cfg ServeConfig) error {
 		GitOpsGuard:      cfg.GitOpsGuard,
 		ExposeKubeconfig: cfg.ExposeKubeconfig,
 		Logger:           logger,
+		Origins:          httpx.OriginPolicyFromEnv(),
 	}
 
 	// Create server
