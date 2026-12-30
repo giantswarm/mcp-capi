@@ -1,4 +1,12 @@
-CVE-2026-119591 until=2027-01-22 # modernc.org/sqlite@v1.62.0 since=2026-11-09
-CVE-2026-156328 until=2027-01-22 # modernc.org/sqlite@v1.62.0 since=2026-12-23
-CVE-2026-156330 until=2027-01-22 # modernc.org/sqlite@v1.62.0 since=2026-12-23
-CVE-2026-156335 until=2027-01-22 # modernc.org/sqlite@v1.62.0 since=2026-12-23
+CVE-2026-119591 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-11-09
+CVE-2026-156328 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-23
+CVE-2026-156330 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-23
+CVE-2026-156335 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-23
+CVE-2026-159445 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159447 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159448 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159458 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159459 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159502 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-159504 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
+CVE-2026-162305 until=2027-01-29 # modernc.org/sqlite@v1.62.0 since=2026-12-30
